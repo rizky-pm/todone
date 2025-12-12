@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createTask, getTasks } from './service';
-import { parseTaskPriority, parseTaskStatus } from '@/app/lib/parsers';
+import { createTask, getTasks } from '@/lib/server/tasks/tasks.service';
+import { parseTaskPriority, parseTaskStatus } from '@/lib/parsers';
 import { HttpError } from '@/lib/errors';
 
 export async function GET(req: NextRequest) {

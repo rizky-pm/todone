@@ -1,7 +1,7 @@
-import { safeJson } from '@/app/lib/parsers';
+import { safeJson } from '@/lib/parsers';
 import { HttpError } from '@/lib/errors';
 import { NextRequest, NextResponse } from 'next/server';
-import { changePassword } from './service';
+import { changePassword } from '@/lib/server/users/users.change-password.service';
 
 export async function PATCH(req: NextRequest) {
   const url = req.url;

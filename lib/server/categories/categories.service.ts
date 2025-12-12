@@ -1,4 +1,4 @@
-import { prisma } from '@/app/lib/db';
+import { prisma } from '@/lib/db';
 
 export const getCategories = async (userId: string) => {
   const categories = await prisma.category.findMany({

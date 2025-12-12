@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSummary } from './service';
+import { getSummary } from '@/lib/server/tasks/tasks.summary.service';
 import { HttpError } from '@/lib/errors';
 
 export async function GET(req: NextRequest) {

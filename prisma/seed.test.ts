@@ -1,7 +1,5 @@
-// prisma/seed.test.ts
-
 import { TaskPriority } from '@prisma/client';
-import { prisma } from '../app/lib/db';
+import { prisma } from '@/lib/db';
 import bcrypt from 'bcrypt';
 import 'dotenv/config';
 import { faker } from '@faker-js/faker';

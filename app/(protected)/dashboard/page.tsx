@@ -1,5 +1,5 @@
-import { getSummary } from '@/app/api/tasks/summary/service';
-import { getCurrentUser } from '@/app/lib/auth';
+import { getSummary } from '@/lib/server/tasks/tasks.summary.service';
+import { getCurrentUser } from '@/lib/auth';
 import dynamic from 'next/dynamic';
 import { redirect } from 'next/navigation';
 

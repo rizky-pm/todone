@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createCategory, getCategoriesManage } from './service';
+import {
+  createCategory,
+  getCategoriesManage,
+} from '@/lib/server/categories/categories.manage.service';
 import { HttpError } from '@/lib/errors';
 
 export async function GET(req: NextRequest) {

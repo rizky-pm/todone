@@ -1,5 +1,5 @@
 import { NextResponse, NextRequest } from 'next/server';
-import { signInUser } from './service';
+import { signInUser } from '@/lib/server/auth/auth.sign-in.service';
 import { HttpError } from '@/lib/errors';
 
 export async function POST(req: NextRequest) {

@@ -1,4 +1,4 @@
-import { prisma } from '@/app/lib/db';
+import { prisma } from '@/lib/db';
 import dayjs from 'dayjs';
 
 export const getSummary = async (userId: string) => {

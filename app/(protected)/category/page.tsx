@@ -1,5 +1,5 @@
-import { getCategoriesManage } from '@/app/api/categories/manage/service';
-import { getCurrentUser } from '@/app/lib/auth';
+import { getCategoriesManage } from '@/lib/server/categories/categories.manage.service';
+import { getCurrentUser } from '@/lib/auth';
 import dynamic from 'next/dynamic';
 import { redirect } from 'next/navigation';
 

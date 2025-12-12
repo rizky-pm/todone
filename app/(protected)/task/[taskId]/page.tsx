@@ -1,6 +1,6 @@
 import { TypographyH3, TypographyP } from '@/components/ui/typography';
-import { getTaskById } from '@/app/api/tasks/[taskId]/service';
-import { getCurrentUser } from '@/app/lib/auth';
+import { getTaskById } from '@/lib/server/tasks/tasks.task-id.service';
+import { getCurrentUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import dynamic from 'next/dynamic';
 

@@ -1,7 +1,7 @@
 import { TypographySmall } from '@/components/ui/typography';
 import SelectCategory from './SelectCategory';
-import { getCategories } from '@/app/api/categories/service';
-import { getCurrentUser } from '@/app/lib/auth';
+import { getCategories } from '@/lib/server/categories/categories.service';
+import { getCurrentUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 
 const Category = async () => {

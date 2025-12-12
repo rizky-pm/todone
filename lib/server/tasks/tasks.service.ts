@@ -1,4 +1,4 @@
-import { prisma } from '@/app/lib/db';
+import { prisma } from '@/lib/db';
 import { TaskStatus } from '@/app/types';
 import { HttpError } from '@/lib/errors';
 import { Prisma } from '@prisma/client';

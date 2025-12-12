@@ -1,5 +1,5 @@
-import { hashPassword } from '@/app/lib/auth';
-import { prisma } from '@/app/lib/db';
+import { hashPassword } from '@/lib/auth';
+import { prisma } from '@/lib/db';
 import { HttpError } from '@/lib/errors';
 
 export const signUpUser = async (payload: {

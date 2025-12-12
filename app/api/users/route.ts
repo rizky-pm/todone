@@ -1,8 +1,8 @@
 import { HttpError } from '@/lib/errors';
 import { NextRequest, NextResponse } from 'next/server';
-import { deleteAccount, updateUser } from './service';
-import { safeJson } from '@/app/lib/parsers';
-import { getCurrentUser } from '@/app/lib/auth';
+import { deleteAccount, updateUser } from '@/lib/server/users/users.service';
+import { safeJson } from '@/lib/parsers';
+import { getCurrentUser } from '@/lib/auth';
 
 export async function PATCH(req: NextRequest) {
   const url = req.url;

@@ -71,7 +71,6 @@ export const useGetTaskQuery = (params: {
 
       return response.data;
     },
-    placeholderData: keepPreviousData,
     initialData:
       params.page === 1
         ? {
@@ -81,6 +80,7 @@ export const useGetTaskQuery = (params: {
             meta: params.meta,
           }
         : undefined,
+    staleTime: 500,
   });
 };
 

@@ -1,5 +1,5 @@
-import { comparePassword, hashPassword, signToken } from '@/app/lib/auth';
-import { prisma } from '@/app/lib/db';
+import { comparePassword, hashPassword, signToken } from '@/lib/auth';
+import { prisma } from '@/lib/db';
 import { HttpError } from '@/lib/errors';
 import { NextResponse } from 'next/server';
 

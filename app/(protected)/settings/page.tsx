@@ -1,4 +1,4 @@
-import { getCurrentUser } from '@/app/lib/auth';
+import { getCurrentUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import dynamic from 'next/dynamic';
 

@@ -10,7 +10,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut, Settings, Tags } from 'lucide-react';
 import { useMemo } from 'react';
-import { getInitials } from '@/app/lib/string';
+import { getInitials } from '@/lib/string';
 import { useSignOutMutation } from '@/app/services/auth';
 import { redirect, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/app/store/auth.store';

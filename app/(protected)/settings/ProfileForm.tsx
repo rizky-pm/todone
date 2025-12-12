@@ -3,7 +3,7 @@
 import { User } from '@prisma/client';
 import { ImageUploader } from './ImageUploader';
 import { useMemo, useState } from 'react';
-import { getInitials } from '@/app/lib/string';
+import { getInitials } from '@/lib/string';
 import { useForm } from 'react-hook-form';
 import { profileFormSchema, TypeProfileFormSchema } from './schema';
 import { zodResolver } from '@hookform/resolvers/zod';

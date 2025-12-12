@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { deleteTaskById, getTaskById, updateTask } from './service';
+import {
+  deleteTaskById,
+  getTaskById,
+  updateTask,
+} from '@/lib/server/tasks/tasks.task-id.service';
 import { HttpError } from '@/lib/errors';
-import { safeJson } from '@/app/lib/parsers';
+import { safeJson } from '@/lib/parsers';
 
 export async function GET(
   req: NextRequest,

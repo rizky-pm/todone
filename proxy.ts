@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifyToken } from './app/lib/auth';
+import { verifyToken } from './lib/auth';
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

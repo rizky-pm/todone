@@ -1,8 +1,8 @@
-import { getCurrentUser } from '@/app/lib/auth';
+import { getCurrentUser } from '@/lib/auth';
 import FilterActions from '../FilterActions';
 import { TypographyH4 } from '../ui/typography';
 import TaskTableClient from './table';
-import { getTasks } from '@/app/api/tasks/service';
+import { getTasks } from '@/lib/server/tasks/tasks.service';
 import { redirect } from 'next/navigation';
 
 const TaskTable = async () => {

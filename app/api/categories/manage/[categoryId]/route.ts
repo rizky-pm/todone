@@ -1,7 +1,10 @@
 import { HttpError } from '@/lib/errors';
 import { NextRequest, NextResponse } from 'next/server';
-import { deleteCategoryById, updateCategoryById } from './service';
-import { safeJson } from '@/app/lib/parsers';
+import {
+  deleteCategoryById,
+  updateCategoryById,
+} from '@/lib/server/categories/categories.manage.category-id.service';
+import { safeJson } from '@/lib/parsers';
 
 export async function DELETE(
   req: NextRequest,
