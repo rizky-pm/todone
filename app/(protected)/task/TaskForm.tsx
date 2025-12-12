@@ -100,10 +100,10 @@ const TaskForm = ({ initialData }: IProps) => {
 
             router.push('/dashboard');
             queryClient.invalidateQueries({
-              queryKey: ['task-get.summary'],
+              queryKey: ['task.get-summary'],
             });
             queryClient.invalidateQueries({
-              queryKey: ['task-get.all'],
+              queryKey: ['task.get-all'],
             });
           },
           onError: (error) => {
