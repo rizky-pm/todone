@@ -87,7 +87,7 @@ const Navbar = () => {
   if (pathname.includes('/sign')) return null;
 
   return (
-    <nav className='flex justify-between items-center py-4'>
+    <nav className='flex justify-between items-center h-18'>
       <div className='w-xs md:w-xl lg:w-5xl flex justify-between items-center'>
         <div className='flex flex-col'>
           <NavbarTitle />
@@ -103,10 +103,7 @@ const Navbar = () => {
         ) : (
           <div className='flex items-center gap-4'>
             {!pathname.includes('/task') && (
-              <Button
-                onClick={() => router.push('/task/create-new')}
-                size={isMediumScreen ? 'default' : 'icon-sm'}
-              >
+              <Button onClick={() => router.push('/task/create-new')}>
                 <Plus /> {isMediumScreen ? 'Add Task' : ''}
               </Button>
             )}
