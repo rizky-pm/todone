@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { getCurrentUser } from '../../lib/auth';
+import { getCurrentUser } from '@/lib/auth';
 import AuthHydrator from '@/components/AuthHydrator';
 import { redirect } from 'next/navigation';
 

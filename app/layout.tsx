@@ -5,7 +5,6 @@ import Providers from './providers';
 import { NextSSRPlugin } from '@uploadthing/react/next-ssr-plugin';
 import { extractRouterConfig } from 'uploadthing/server';
 import { ourFileRouter } from '@/app/api/uploadthing/core';
-import dynamic from 'next/dynamic';
 
 const stackSans = Plus_Jakarta_Sans({
   variable: '--font-body',
@@ -16,8 +15,6 @@ export const metadata: Metadata = {
   title: 'Todone | Organize your life, one task at time',
   description: 'Organize your life, one task at time',
 };
-
-const Navbar = dynamic(() => import('@/components/Navbar'));
 
 export default function RootLayout({
   children,
@@ -38,10 +35,7 @@ export default function RootLayout({
         />
 
         <section className='flex items-center justify-center flex-col relative'>
-          <Providers>
-            <Navbar />
-            {children}
-          </Providers>
+          <Providers>{children}</Providers>
         </section>
       </body>
     </html>
