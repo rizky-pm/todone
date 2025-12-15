@@ -32,17 +32,17 @@ export const useGetTaskSummaryQuery = (initialData: ISummary) => {
     queryKey: ['task.get-summary'],
     queryFn: async () => {
       const response = await api.get<IGetTaskSummaryResponse>(
-        'api/tasks/summary'
+        '/api/tasks/summary'
       );
 
       return response.data;
     },
-    initialData: {
+    placeholderData: {
       success: true,
       message: 'Sucess retrieving summary data',
       data: initialData,
     },
-    staleTime: 5000,
+    staleTime: 0,
   });
 };
 
@@ -71,7 +71,7 @@ export const useGetTaskQuery = (params: {
 
       return response.data;
     },
-    initialData:
+    placeholderData:
       params.page === 1
         ? {
             success: true,
@@ -80,7 +80,7 @@ export const useGetTaskQuery = (params: {
             meta: params.meta,
           }
         : undefined,
-    staleTime: 500,
+    staleTime: 0,
   });
 };
 

@@ -93,18 +93,19 @@ const TaskForm = ({ initialData }: IProps) => {
       updateTask(
         { payload: { ...values }, taskId: initialData.id },
         {
-          onSuccess: (data) => {
+          onSuccess: async (data) => {
             toast.success(data.message, {
               duration: 4000,
             });
 
-            router.push('/dashboard');
-            queryClient.invalidateQueries({
+            await queryClient.refetchQueries({
               queryKey: ['task.get-summary'],
             });
-            queryClient.invalidateQueries({
+            await queryClient.refetchQueries({
               queryKey: ['task.get-all'],
             });
+
+            router.push('/dashboard');
           },
           onError: (error) => {
             if (axios.isAxiosError(error)) {
@@ -117,9 +118,16 @@ const TaskForm = ({ initialData }: IProps) => {
       );
     } else {
       createTask(values, {
-        onSuccess: (data) => {
+        onSuccess: async (data) => {
           toast.success(data.message, {
             duration: 4000,
+          });
+
+          await queryClient.refetchQueries({
+            queryKey: ['task.get-summary'],
+          });
+          await queryClient.refetchQueries({
+            queryKey: ['task.get-all'],
           });
 
           router.push('/dashboard');
