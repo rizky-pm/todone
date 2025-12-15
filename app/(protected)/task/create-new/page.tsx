@@ -1,7 +1,7 @@
 import { TypographyH3, TypographyP } from '@/components/ui/typography';
 import dynamic from 'next/dynamic';
 
-const TaskForm = dynamic(() => import('../TaskForm'));
+const TaskForm = dynamic(() => import('@/components/TaskForm'));
 
 const Task = () => {
   return (

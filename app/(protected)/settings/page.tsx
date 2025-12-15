@@ -2,9 +2,11 @@ import { getCurrentUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import dynamic from 'next/dynamic';
 
-const ProfileForm = dynamic(() => import('./ProfileForm'));
-const PasswordForm = dynamic(() => import('./PasswordForm'));
-const DangerZone = dynamic(() => import('./DangerZone'));
+const ProfileForm = dynamic(() => import('@/components/Settings/ProfileForm'));
+const PasswordForm = dynamic(
+  () => import('@/components/Settings/PasswordForm')
+);
+const DangerZone = dynamic(() => import('@/components/Settings/DangerZone'));
 
 const Settings = async () => {
   const user = await getCurrentUser();

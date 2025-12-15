@@ -1,7 +1,10 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
-import { passwordFormSchema, TypePasswordFormSchema } from './schema';
+import {
+  passwordFormSchema,
+  TypePasswordFormSchema,
+} from '@/components/Settings/schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Form,

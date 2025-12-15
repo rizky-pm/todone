@@ -4,8 +4,8 @@ import { getCurrentUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import dynamic from 'next/dynamic';
 
-const TaskActions = dynamic(() => import('./TaskActions'));
-const TaskForm = dynamic(() => import('../TaskForm'));
+const TaskActions = dynamic(() => import('@/components/TaskActions'));
+const TaskForm = dynamic(() => import('@/components/TaskForm'));
 
 const TaskDetail = async ({
   params,

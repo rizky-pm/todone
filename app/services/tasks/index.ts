@@ -4,7 +4,7 @@ import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import type { Prisma, TaskPriority } from '@prisma/client';
 import { IFilterState } from '@/app/store/filter.store';
 import _ from 'lodash';
-import { TypeTaskFormSchema } from '@/app/(protected)/task/schema';
+import { TypeTaskFormSchema } from '@/components/TaskForm/schema';
 
 export type TaskWithCategory = Prisma.TaskGetPayload<{
   include: {
