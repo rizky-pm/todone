@@ -30,8 +30,7 @@ export const useGetCategoriesQuery = (params?: {
       },
     }),
 
-    staleTime: 500,
-    refetchOnMount: true,
+    staleTime: 0,
   });
 };
 
@@ -56,7 +55,7 @@ export const useGetCategoriesManageQuery = (params?: {
       },
     }),
 
-    staleTime: 500,
+    staleTime: 0,
   });
 };
 
