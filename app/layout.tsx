@@ -37,7 +37,7 @@ export default function RootLayout({
           routerConfig={extractRouterConfig(ourFileRouter)}
         />
 
-        <section className='flex items-center justify-center flex-col'>
+        <section className='flex items-center justify-center flex-col relative'>
           <Providers>
             <Navbar />
             {children}
