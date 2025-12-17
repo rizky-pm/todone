@@ -3,9 +3,10 @@
 import { Menu, Plus } from 'lucide-react';
 import { Button } from '../ui/button';
 import { TypographySmall } from '../ui/typography';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import useIsLandingPage from '@/hooks/useIsLandingPage';
 import { useBreakpoints } from '@/hooks/useBreakpoints';
+import Link from 'next/link';
 
 import {
   Sheet,
@@ -16,34 +17,32 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 
 const UserAvatar = dynamic(() => import('./UserAvatar'));
 
 const AuthButtons = () => {
-  const router = useRouter();
-
   return (
     <div className='space-x-2'>
-      <Button variant='outline' onClick={() => router.push('/sign-in')} asChild>
+      <Button variant='outline' asChild>
         <Link href={'/sign-in'} prefetch>
           Sign in
         </Link>
       </Button>
-      <Button onClick={() => router.push('/sign-up')}>Get started</Button>
+      <Button asChild>
+        <Link href={'/sign-up'}>Get started</Link>
+      </Button>
     </div>
   );
 };
 
 const NavbarTitle = () => {
-  const router = useRouter();
   return (
-    <span
-      className='font-bold text-2xl cursor-pointer'
-      onClick={() => router.push('/dashboard')}
+    <Link
+      href={'/dashboard'}
+      className='font-black text-3xl tracking-tighter cursor-pointer'
     >
-      Todone
-    </span>
+      todone
+    </Link>
   );
 };
 
@@ -52,7 +51,6 @@ const NavbarDescription = () => (
 );
 
 const MobileMenu = () => {
-  const router = useRouter();
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -62,16 +60,20 @@ const MobileMenu = () => {
       </SheetTrigger>
       <SheetContent className='px-2'>
         <SheetHeader>
-          <SheetTitle>Todone</SheetTitle>
+          <SheetTitle className='tracking-tighter text-3xl font-black'>
+            todone
+          </SheetTitle>
           <SheetDescription>
             Organize your life, one task at a time.
           </SheetDescription>
         </SheetHeader>
         <div className='flex flex-col gap-4'>
-          <Button variant='outline' onClick={() => router.push('/sign-in')}>
-            Sign in
+          <Button asChild>
+            <Link href={'/sign-up'}>Get started</Link>
           </Button>
-          <Button onClick={() => router.push('/sign-up')}>Get started</Button>
+          <Button variant='outline' asChild>
+            <Link href={'/sign-in'}>Sign in</Link>
+          </Button>
         </div>
       </SheetContent>
     </Sheet>
@@ -79,7 +81,6 @@ const MobileMenu = () => {
 };
 
 const Navbar = () => {
-  const router = useRouter();
   const pathname = usePathname();
   const isLandingPage = useIsLandingPage();
   const { isMediumScreen } = useBreakpoints();
@@ -103,8 +104,10 @@ const Navbar = () => {
         ) : (
           <div className='flex items-center gap-4'>
             {!pathname.includes('/task') && (
-              <Button onClick={() => router.push('/task/create-new')}>
-                <Plus /> {isMediumScreen ? 'Add Task' : ''}
+              <Button asChild>
+                <Link href={'/task/create-new'}>
+                  <Plus /> {isMediumScreen ? 'Add Task' : ''}
+                </Link>
               </Button>
             )}
             <UserAvatar />

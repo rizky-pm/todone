@@ -12,11 +12,11 @@ import { LogOut, Settings, Tags } from 'lucide-react';
 import { useMemo } from 'react';
 import { getInitials } from '@/lib/string';
 import { useSignOutMutation } from '@/app/services/auth';
-import { redirect, useRouter } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { useAuthStore } from '@/app/store/auth.store';
+import Link from 'next/link';
 
 const UserAvatar = () => {
-  const router = useRouter();
   const user = useAuthStore((store) => store.user);
 
   const { mutateAsync, isPending } = useSignOutMutation();
@@ -28,14 +28,6 @@ const UserAvatar = () => {
 
     return fallback;
   }, [user]);
-
-  const onClickManageCategory = () => {
-    router.push('/category');
-  };
-
-  const onClickSettings = () => {
-    router.push('/settings');
-  };
 
   const signOut = () => {
     mutateAsync(undefined, {
@@ -56,11 +48,15 @@ const UserAvatar = () => {
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
-        <DropdownMenuItem onClick={onClickManageCategory}>
-          <Tags /> Manage Category
+        <DropdownMenuItem asChild>
+          <Link href={'/category'}>
+            <Tags /> Manage Category
+          </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={onClickSettings}>
-          <Settings /> Settings
+        <DropdownMenuItem asChild>
+          <Link href={'/settings'}>
+            <Settings /> Settings
+          </Link>
         </DropdownMenuItem>
         <DropdownMenuItem disabled={isPending} onClick={signOut}>
           <LogOut />

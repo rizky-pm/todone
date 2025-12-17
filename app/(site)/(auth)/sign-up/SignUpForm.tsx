@@ -28,6 +28,7 @@ import { useSignUpMutation } from '@/app/services/auth';
 import { Spinner } from '@/components/ui/spinner';
 import { toast } from 'sonner';
 import axios from 'axios';
+import Link from 'next/link';
 
 const SignUpForm = () => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -154,14 +155,8 @@ const SignUpForm = () => {
       </form>
       <TypographyP className='text-sm text-center mt-1'>
         Already have an account?{' '}
-        <Button
-          variant={'link'}
-          className='text-left p-0'
-          onClick={() => {
-            router.push('/sign-in');
-          }}
-        >
-          Sign in here
+        <Button variant={'link'} className='text-left p-0' asChild>
+          <Link href={'/sign-in'}>Sign in here</Link>
         </Button>
       </TypographyP>
     </Form>

@@ -33,7 +33,6 @@ const FeatureCard = ({
 );
 
 const HeroSection = () => {
-  const router = useRouter();
   return (
     <div className='w-xs md:w-xl lg:w-5xl'>
       <div className='flex flex-col gap-4 justify-center items-center text-center'>
@@ -42,8 +41,8 @@ const HeroSection = () => {
           Focus on what matters. Todone helps you organize your tasks with
           minimal effort and maximum clarity.
         </TypographyP>
-        <Button size='lg' onClick={() => router.push('/sign-in')}>
-          Start Organizing
+        <Button size='lg' asChild>
+          <Link href={'/sign-in'}>Start Organizing</Link>
         </Button>
       </div>
     </div>
@@ -87,13 +86,12 @@ const FeaturesSection = () => (
 );
 
 const CallToActionSection = () => {
-  const router = useRouter();
   return (
     <div className='w-full h-96 bg-secondary flex flex-col gap-4 justify-center items-center'>
       <TypographyH1>Ready to get things done?</TypographyH1>
       <TypographyP>Join now to simplify your task management.</TypographyP>
-      <Button size='lg' onClick={() => router.push('/sign-in')}>
-        Start today
+      <Button size='lg' asChild>
+        <Link href={'/sign-in'}>Start today</Link>
       </Button>
     </div>
   );
@@ -102,7 +100,7 @@ const CallToActionSection = () => {
 const FooterSection = () => {
   const now = dayjs().get('year');
   return (
-    <footer className='w-full py-5 lg:py-10 bg-primary flex flex-col gap-20 justify-center items-center -mt-20 md:-mt-30 lg:-mt-40 text-background'>
+    <footer className='w-screen py-5 lg:py-10 bg-primary flex flex-col gap-20 justify-center items-center -mt-20 md:-mt-30 lg:-mt-40 text-background'>
       <div className='w-xs md:w-xl lg:w-5xl flex flex-col lg:flex-row gap-10 lg:gap-0 items-center lg:justify-between lg:items-end'>
         <div className='flex flex-col gap-1 lg:w-1/3 order-1 items-center lg:items-start'>
           <span className='font-bold text-lg'>todone</span>

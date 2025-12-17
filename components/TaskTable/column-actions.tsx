@@ -1,4 +1,3 @@
-import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import axios from 'axios';
 import { useQueryClient } from '@tanstack/react-query';
@@ -30,20 +29,16 @@ import {
 } from '@/app/services/tasks';
 import { MoreHorizontal } from 'lucide-react';
 import { Spinner } from '../ui/spinner';
+import Link from 'next/link';
 
 const ColumnActions = ({ row }: { row: Row<TaskWithCategory> }) => {
   const [isDialogDeleteOpen, setIsDialogDeleteOpen] = useState(false);
 
-  const router = useRouter();
   const task = row.original;
 
   const queryClient = useQueryClient();
   const { mutateAsync: updateTask, isPending: updatingTask } = useUpdateTask();
   const { mutateAsync: deleteTask, isPending: deletingTask } = useDeleteTask();
-
-  const onClickViewDetails = () => {
-    router.push(`/task/${task.id}`);
-  };
 
   const onClickUpdateStatus = () => {
     updateTask(
@@ -105,8 +100,8 @@ const ColumnActions = ({ row }: { row: Row<TaskWithCategory> }) => {
           <DropdownMenuContent align='end'>
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={onClickViewDetails}>
-              View Details
+            <DropdownMenuItem asChild>
+              <Link href={`/task/${task.id}`}>View Details</Link>
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={onClickUpdateStatus}

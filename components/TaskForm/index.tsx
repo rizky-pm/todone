@@ -41,6 +41,7 @@ import { Task } from '@prisma/client';
 import { TypographyMuted } from '@/components/ui/typography';
 import { useBreakpoints } from '@/hooks/useBreakpoints';
 import { useQueryClient } from '@tanstack/react-query';
+import Link from 'next/link';
 
 interface IProps {
   initialData: Task | null;
@@ -202,15 +203,9 @@ const TaskForm = ({ initialData }: IProps) => {
               <FormItem>
                 <div className='flex justify-between items-center'>
                   <FormLabel>Category</FormLabel>
-                  <div
-                    onClick={() => {
-                      router.push('/category');
-                    }}
-                  >
-                    <TypographyMuted className='cursor-pointer underline'>
-                      Manage category
-                    </TypographyMuted>
-                  </div>
+                  <TypographyMuted className='cursor-pointer underline'>
+                    <Link href={'/category'}>Manage category</Link>
+                  </TypographyMuted>
                 </div>
 
                 <Select onValueChange={field.onChange} value={field.value}>

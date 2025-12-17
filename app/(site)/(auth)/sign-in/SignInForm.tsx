@@ -23,11 +23,12 @@ import {
 import { signInSchema, TypeSignInSchema } from './schema';
 import { Eye, EyeClosed, Lock, Mail } from 'lucide-react';
 import { useState } from 'react';
-import { TypographyH2, TypographyP } from '@/components/ui/typography';
+import { TypographyP } from '@/components/ui/typography';
 import { useSignInMutation } from '@/app/services/auth';
 import { toast } from 'sonner';
 import axios from 'axios';
 import { Spinner } from '@/components/ui/spinner';
+import Link from 'next/link';
 
 const SignInForm = () => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -131,14 +132,8 @@ const SignInForm = () => {
       </form>
       <TypographyP className='text-sm text-center mt-1'>
         Don&apos;t have an account?{' '}
-        <Button
-          variant={'link'}
-          className='text-left p-0'
-          onClick={() => {
-            router.push('/sign-up');
-          }}
-        >
-          Sign up here
+        <Button variant={'link'} className='text-left p-0' asChild>
+          <Link href={'/sign-up'}>Sign up here</Link>
         </Button>
       </TypographyP>
     </Form>
