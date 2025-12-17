@@ -1,5 +1,5 @@
-import { TypeSignInSchema } from '@/app/(auth)/sign-in/schema';
-import { TypeSignUpSchema } from '@/app/(auth)/sign-up/schema';
+import { TypeSignInSchema } from '@/app/(site)/(auth)/sign-in/schema';
+import { TypeSignUpSchema } from '@/app/(site)/(auth)/sign-up/schema';
 import { api } from '@/app/api';
 import { useMutation } from '@tanstack/react-query';
 
