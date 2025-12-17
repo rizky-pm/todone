@@ -1,8 +1,14 @@
-import { TypographyH3, TypographyP } from '@/components/ui/typography';
+import {
+  TypographyH3,
+  TypographyMuted,
+  TypographyP,
+} from '@/components/ui/typography';
 import { getTaskById } from '@/lib/server/tasks/tasks.task-id.service';
 import { getCurrentUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import dynamic from 'next/dynamic';
+import dayjs from 'dayjs';
+import { Badge } from '@/components/ui/badge';
 
 const TaskActions = dynamic(() => import('@/components/TaskActions'));
 const TaskForm = dynamic(() => import('@/components/TaskForm'));
@@ -28,12 +34,54 @@ const TaskDetail = async ({
           <div className='flex justify-between w-full'>
             <TypographyH3>Task Overview</TypographyH3>
 
-            <TaskActions taskId={taskId} />
+            <TaskActions taskId={taskId} isComplete={!!task.completedAt} />
           </div>
+
           <TypographyP className='mt-4 md:mt-0'>
             Review the information below to see full details related to this
             task.
           </TypographyP>
+
+          <TypographyMuted className='mt-4'>
+            Overdue at{' '}
+            <span className='font-bold'>
+              {dayjs(task.dueDate).format('DD MMMM YYYY, HH:mm')}
+            </span>
+          </TypographyMuted>
+
+          <TypographyMuted className='mt-1'>
+            Completed at{' '}
+            {!!task.completedAt ? (
+              <>
+                <span className='font-bold'>
+                  {dayjs(task.completedAt).format('DD MMMM YYYY, HH:mm')}
+                </span>
+                {dayjs(task.completedAt).isAfter(dayjs(task.dueDate)) ? (
+                  <Badge className='ml-2' variant={'destructive'}>
+                    Overdue
+                  </Badge>
+                ) : null}
+              </>
+            ) : (
+              '-'
+            )}
+          </TypographyMuted>
+
+          {/* {!!task.completedAt ? (
+            <TypographyMuted>
+              Completed at{' '}
+              <span className='font-bold'>
+                {dayjs(task.completedAt).format('DD MMMM YYYY, HH:mm')}
+              </span>
+              {dayjs(task.completedAt).isAfter(dayjs(task.dueDate)) ? (
+                <Badge variant={'destructive'}>Overdue</Badge>
+              ) : null}
+            </TypographyMuted>
+          ) : (
+            <TypographyMuted>
+              Overdue at {dayjs(task.dueDate).format('DD MMMM YYYY, HH:mm')}
+            </TypographyMuted>
+          )} */}
         </div>
       </div>
       <TaskForm initialData={task} />
