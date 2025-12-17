@@ -15,7 +15,7 @@ export const getTaskById = async (taskId: string, userId: string) => {
   });
 
   if (!task) {
-    throw new HttpError(404, 'Task not found');
+    throw new HttpError(404, 'The requested data could not be found.');
   }
 
   return task;
@@ -39,7 +39,7 @@ export const updateTask = async (
   const task = await getTaskById(taskId, userId);
 
   if (!task) {
-    throw new HttpError(404, 'Task not found');
+    throw new HttpError(404, 'The requested data could not be found.');
   }
 
   let updatedTask;
@@ -76,7 +76,7 @@ export const deleteTaskById = async (taskId: string, userId: string) => {
   const task = await getTaskById(taskId, userId);
 
   if (!task) {
-    throw new HttpError(404, 'Task not found');
+    throw new HttpError(404, 'The requested data could not be found.');
   }
 
   await prisma.task.delete({
