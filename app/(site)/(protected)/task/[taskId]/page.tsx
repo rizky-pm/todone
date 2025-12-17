@@ -66,22 +66,6 @@ const TaskDetail = async ({
               '-'
             )}
           </TypographyMuted>
-
-          {/* {!!task.completedAt ? (
-            <TypographyMuted>
-              Completed at{' '}
-              <span className='font-bold'>
-                {dayjs(task.completedAt).format('DD MMMM YYYY, HH:mm')}
-              </span>
-              {dayjs(task.completedAt).isAfter(dayjs(task.dueDate)) ? (
-                <Badge variant={'destructive'}>Overdue</Badge>
-              ) : null}
-            </TypographyMuted>
-          ) : (
-            <TypographyMuted>
-              Overdue at {dayjs(task.dueDate).format('DD MMMM YYYY, HH:mm')}
-            </TypographyMuted>
-          )} */}
         </div>
       </div>
       <TaskForm initialData={task} />
